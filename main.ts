@@ -37,5 +37,11 @@ if (new Set(statusIds).size !== statusIds.length) {
   process.exit(1);
 }
 
+if (parsed.posts.length !== 4) {
+  console.error('Boost X entry names exactly four quote posts');
+  process.exit(1);
+}
+
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(source, join(outputDir, 'POSTS.json'));
+console.log(`POSTS.json ok: ${parsed.posts.length} quote posts`);
